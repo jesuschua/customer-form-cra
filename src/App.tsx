@@ -25,7 +25,17 @@ function CustomerFormPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [submitted, setSubmitted] = useState<{ name: string; email: string; phone: string } | null>(null);
+  const [address, setAddress] = useState('');
+  const [city, setCity] = useState('');
+  const [zip, setZip] = useState('');
+  const [submitted, setSubmitted] = useState<{ 
+    name: string; 
+    email: string; 
+    phone: string; 
+    address: string;
+    city: string;
+    zip: string;
+  } | null>(null);
   const [error, setError] = useState('');
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -46,6 +56,9 @@ function CustomerFormPage() {
       name: name.trim(),
       email: email.trim(),
       phone: phone.trim(),
+      address: address.trim(),
+      city: city.trim(),
+      zip: zip.trim(),
     });
   };
 
@@ -86,6 +99,33 @@ function CustomerFormPage() {
             placeholder="+45 12 34 56 78"
           />
 
+          <label htmlFor="address">Address</label>
+          <input
+            id="address"
+            type="text"
+            value={address}
+            onChange={(event) => setAddress(event.target.value)}
+            placeholder="123 Main St"
+          />
+
+          <label htmlFor="city">City</label>
+          <input
+            id="city"
+            type="text"
+            value={city}
+            onChange={(event) => setCity(event.target.value)}
+            placeholder="Anytown"
+          />
+
+          <label htmlFor="zip">Zip</label>
+          <input
+            id="zip"
+            type="text"
+            value={zip}
+            onChange={(event) => setZip(event.target.value)}
+            placeholder="12345"
+          />
+
           {error && <p className="error">{error}</p>}
 
           <button type="submit">Save Customer</button>
@@ -97,6 +137,9 @@ function CustomerFormPage() {
             <p><strong>Name:</strong> {submitted.name}</p>
             <p><strong>Email:</strong> {submitted.email}</p>
             <p><strong>Phone:</strong> {submitted.phone || 'N/A'}</p>
+            <p><strong>Address:</strong> {submitted.address}</p>
+            <p><strong>City:</strong> {submitted.city}</p>
+            <p><strong>Zip:</strong> {submitted.zip}</p>
           </div>
         )}
       </section>
