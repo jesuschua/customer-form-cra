@@ -1,28 +1,27 @@
 import React, { FormEvent, useState } from 'react';
+import { Link, Route, Routes } from 'react-router-dom';
 import './App.css';
 
-type Page = 'home' | 'customer' | 'order';
-
-function HomePage({ goToPage }: { goToPage: (page: Page) => void }) {
+function HomePage() {
   return (
     <main className="app">
       <section className="card">
         <h1>Choose a flow</h1>
         <p className="subtitle">Start by choosing what you want to create.</p>
         <div className="actions">
-          <button className="button-link" type="button" onClick={() => goToPage('customer')}>
+          <Link className="button-link" to="/customers/new">
             Customer creation
-          </button>
-          <button className="button-link secondary" type="button" onClick={() => goToPage('order')}>
+          </Link>
+          <Link className="button-link secondary" to="/orders/new">
             Order creation (stub)
-          </button>
+          </Link>
         </div>
       </section>
     </main>
   );
 }
 
-function CustomerFormPage({ goToPage }: { goToPage: (page: Page) => void }) {
+function CustomerFormPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -54,9 +53,7 @@ function CustomerFormPage({ goToPage }: { goToPage: (page: Page) => void }) {
     <main className="app">
       <section className="card">
         <nav className="top-nav">
-          <button type="button" className="back-link" onClick={() => goToPage('home')}>
-            ← Back to flow selection
-          </button>
+          <Link className="back-link" to="/">← Back to flow selection</Link>
         </nav>
         <h1>Customer Form</h1>
         <p className="subtitle">Customer creation flow</p>
@@ -107,14 +104,12 @@ function CustomerFormPage({ goToPage }: { goToPage: (page: Page) => void }) {
   );
 }
 
-function OrderStubPage({ goToPage }: { goToPage: (page: Page) => void }) {
+function OrderStubPage() {
   return (
     <main className="app">
       <section className="card">
         <nav className="top-nav">
-          <button type="button" className="back-link" onClick={() => goToPage('home')}>
-            ← Back to flow selection
-          </button>
+          <Link className="back-link" to="/">← Back to flow selection</Link>
         </nav>
         <h1>Order Creation</h1>
         <p className="subtitle">This is a stub page for now.</p>
@@ -125,17 +120,13 @@ function OrderStubPage({ goToPage }: { goToPage: (page: Page) => void }) {
 }
 
 function App() {
-  const [currentPage, setCurrentPage] = useState<Page>('home');
-
-  if (currentPage === 'customer') {
-    return <CustomerFormPage goToPage={setCurrentPage} />;
-  }
-
-  if (currentPage === 'order') {
-    return <OrderStubPage goToPage={setCurrentPage} />;
-  }
-
-  return <HomePage goToPage={setCurrentPage} />;
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/customers/new" element={<CustomerFormPage />} />
+      <Route path="/orders/new" element={<OrderStubPage />} />
+    </Routes>
+  );
 }
 
 export default App;

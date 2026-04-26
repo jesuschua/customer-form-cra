@@ -22,13 +22,10 @@
 }
 
 .back-link {
-  background: transparent;
-  border: 0;
-  margin: 0;
-  padding: 0;
+  display: inline-block;
   color: #1d4ed8;
   font-weight: 600;
-  cursor: pointer;
+  text-decoration: none;
 }
 
 h1 {
@@ -110,6 +107,7 @@ button:hover {
 .button-link {
   display: block;
   text-align: center;
+  text-decoration: none;
   border: 0;
   border-radius: 0.5rem;
   background: #2563eb;
